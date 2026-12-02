@@ -8,10 +8,11 @@ A single-file web app (HTML, CSS and JavaScript) that converts dates between the
 
 Open `sol-invictus.html` in any modern browser. You don't need to install or build anything.
 
-- Change the day, month or year in either calendar and everything else updates instantly: the other calendar, the Season, Period and Month, the daily cycle, and the scrollers.
-- The **Day of Abraxas** and **Day of Hermes** buttons go to the two days out of time. The Day of Hermes button only works in leap years.
+- Change the day, month or year in either calendar and everything else updates instantly: the other calendar, the Season, Period and Month, and the daily cycle.
+- The Season, Period and Month each have a **slider**. Drag it to any day of that cycle, from its first day to its last. The Gregorian dates under the slider show where the cycle begins and ends.
+- The **year bar** (364 days, coloured by Season) is a slider too. All the sliders and both calendars move together.
+- The days out of time can't be reached with the sliders. The **Day of Abraxas** and **Day of Hermes** buttons go to them. The Day of Hermes button only works in leap years.
 - **Today**, **Prev day** and **Next day** let you move through the calendar. With the cursor outside the input fields, Alt + ← / → also works.
-- The three **scrollers** (Seasons, Periods, Months) show where each cycle begins and ends in the selected year. Click a card to go to its first day.
 
 ## The Calendar
 

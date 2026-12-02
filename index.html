@@ -147,8 +147,6 @@
   .tile .t-name { font-size: 1.22rem; font-weight: 600; line-height: 1.2; }
   .tile .t-day { margin-top: 8px; color: var(--muted); font-size: 0.98rem; }
   .tile .t-day b { color: var(--text); font-weight: 600; }
-  .bar { height: 4px; border-radius: 2px; background: rgba(255,255,255,0.07); margin-top: 8px; overflow: hidden; }
-  .bar > i { display: block; height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--gold), var(--gold-light)); }
   .tile.daily { background: linear-gradient(160deg, rgba(212,175,55,0.13), rgba(10,8,14,0.45)); border-color: var(--line-strong); }
   .daily-glyphs { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
   .daily-name { font-size: 1.12rem; font-weight: 600; margin-top: 6px; line-height: 1.25; }
@@ -157,61 +155,47 @@
   .glyph.planet { font-family: var(--sym); font-size: 1.15rem; color: var(--gold-light); line-height: 1; }
   .glyph.arcana { font-family: var(--caps); font-size: 0.72rem; font-weight: 700; color: var(--gold-light); border-radius: 6px; width: 34px; letter-spacing: 0.02em; }
 
-  .yearbar { margin-top: 20px; }
-  .yearbar .yb-head { display: flex; justify-content: space-between; font-size: 0.95rem; color: var(--muted); }
-  .yb-track { position: relative; height: 10px; border-radius: 5px; margin-top: 6px; background: linear-gradient(90deg, var(--water) 0 25%, var(--air) 25% 50%, var(--fire) 50% 75%, var(--earth) 75% 100%); opacity: 0.85; }
-  .yb-track .marker { position: absolute; top: -5px; width: 4px; height: 20px; margin-left: -2px; border-radius: 2px; background: var(--gold-pale); box-shadow: 0 0 10px var(--gold-light); }
-  .yb-track .hermes { position: absolute; top: -3px; left: 50%; width: 2px; height: 16px; margin-left: -1px; background: #fff; opacity: 0.6; }
+  [hidden] { display: none !important; }
+  /* sliders */
+  input[type=range] {
+    -webkit-appearance: none; appearance: none; width: 100%; height: 22px; padding: 0; margin: 10px 0 0;
+    border: none; border-radius: 0; background: transparent; cursor: grab; box-shadow: none;
+  }
+  input[type=range]:active { cursor: grabbing; }
+  input[type=range]:focus { box-shadow: none; }
+  input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--track); }
+  input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: var(--track); }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 18px; height: 18px; margin-top: -6px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, var(--gold-pale), var(--gold) 70%);
+    border: 2px solid #22180a; box-shadow: 0 0 10px rgba(243,217,139,0.6);
+  }
+  input[type=range]::-moz-range-thumb {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, var(--gold-pale), var(--gold) 70%);
+    border: 2px solid #22180a; box-shadow: 0 0 10px rgba(243,217,139,0.6);
+  }
+  input[type=range]:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--gold-pale); outline-offset: 2px; }
+  input[type=range].cyc { --p: 0%; --track: linear-gradient(90deg, var(--gold) 0 var(--p), rgba(255,255,255,0.09) var(--p) 100%); }
+  .t-range { font-size: 0.86rem; color: var(--muted); display: flex; justify-content: space-between; gap: 6px; margin-top: 2px; }
 
+  .yearbar { margin-top: 22px; }
+  .yearbar .yb-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 0.95rem; color: var(--muted); }
+  .yearbar .yb-head b { color: var(--text); font-weight: 600; }
+  .yb-wrap { position: relative; }
+  #slYear { height: 28px; --track: linear-gradient(90deg, var(--water) 0 25%, var(--air) 25% 50%, var(--fire) 50% 75%, var(--earth) 75% 100%); }
+  #slYear::-webkit-slider-runnable-track { height: 10px; opacity: 0.9; }
+  #slYear::-moz-range-track { height: 10px; }
+  #slYear::-webkit-slider-thumb { width: 22px; height: 22px; margin-top: -6px; }
+  #slYear::-moz-range-thumb { width: 18px; height: 18px; }
+  .yb-wrap .hermes { position: absolute; top: 14px; left: 50%; width: 2px; height: 20px; margin-left: -1px; background: #fff; opacity: 0.7; pointer-events: none; }
+  .yb-labels { display: flex; font-family: var(--caps); font-size: 0.62rem; letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase; margin-top: 4px; }
+  .yb-labels span { flex: 1; text-align: center; }
   .special-card { display: flex; gap: 18px; align-items: center; }
   .special-card .orb { flex: none; width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; font-family: var(--caps); font-size: 1.7rem; color: #22180a;
     background: radial-gradient(circle at 35% 30%, var(--gold-pale), var(--gold) 70%); box-shadow: 0 0 30px rgba(243,217,139,0.4); }
   .special-card .orb.hermes { background: radial-gradient(circle at 35% 30%, #f6f1e2, #b9b3a3 70%); box-shadow: 0 0 30px rgba(230,230,220,0.35); font-family: var(--sym); }
   .special-card p { margin: 6px 0 0; color: var(--muted); font-size: 1.05rem; }
-
-  /* ---------- Cycles / scrollers ---------- */
-  .cycles { margin-top: 28px; }
-  .cycles-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
-  .cycles-head h2 { margin: 0; }
-  .cycles-head .yr-label { color: var(--muted); font-style: italic; }
-  .scroller { margin-top: 18px; }
-  .scroller-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; gap: 10px; }
-  .scroller-head h3 { margin: 0; font-family: var(--caps); font-weight: 600; font-size: 0.84rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-light); }
-  .scroller-head h3 span { color: var(--muted); font-weight: 400; letter-spacing: 0.08em; text-transform: none; font-family: var(--serif); font-style: italic; font-size: 1rem; margin-left: 6px; }
-  .arrows { display: flex; gap: 6px; }
-  .arrows button { width: 36px; height: 36px; padding: 0; display: grid; place-items: center; font-size: 1rem; letter-spacing: 0; font-family: var(--serif); }
-  .track {
-    position: relative; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
-    padding: 4px 2px 14px; scrollbar-width: thin; scrollbar-color: var(--gold) transparent;
-  }
-  .track::-webkit-scrollbar { height: 6px; }
-  .track::-webkit-scrollbar-thumb { background: rgba(212,175,55,0.45); border-radius: 3px; }
-  .card {
-    flex: 0 0 210px; scroll-snap-align: center; text-align: left; cursor: pointer;
-    display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch;
-    border: 1px solid var(--line); border-radius: 12px; padding: 0; overflow: hidden;
-    background: rgba(10,8,14,0.55); color: var(--text); font-family: var(--serif); letter-spacing: 0; text-transform: none; font-size: 1rem;
-    transition: border-color .15s, transform .15s, box-shadow .15s;
-  }
-  .card:hover { border-color: var(--line-strong); transform: translateY(-2px); background: rgba(10,8,14,0.55); }
-  .card.active { border-color: var(--gold-light); box-shadow: 0 0 0 1px var(--gold-light), 0 8px 30px rgba(243,217,139,0.18); }
-  .card .stripe { height: 5px; }
-  .card .c-body { padding: 12px 14px 14px; }
-  .card .c-top { display: flex; align-items: center; gap: 10px; }
-  .card .c-idx { font-family: var(--caps); font-size: 0.64rem; letter-spacing: 0.16em; color: var(--muted); text-transform: uppercase; }
-  .card .c-name { font-size: 1.12rem; font-weight: 600; line-height: 1.2; }
-  .card .c-days { margin-top: 10px; font-size: 0.92rem; color: var(--muted); }
-  .card .c-range { font-size: 0.98rem; margin-top: 2px; }
-  .card .c-range .arrow { color: var(--gold); margin: 0 4px; }
-  .card .c-note { margin-top: 8px; font-size: 0.86rem; font-style: italic; color: var(--gold-light); opacity: 0.85; }
-  .card .now { display: inline-block; margin-top: 8px; font-family: var(--caps); font-size: 0.62rem; letter-spacing: 0.18em; color: #22180a; background: var(--gold-light); border-radius: 999px; padding: 2px 8px; }
-
-  .ooT { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; }
-  @media (max-width: 600px) { .ooT { grid-template-columns: 1fr; } }
-  .ooT button { text-align: left; border-radius: 12px; padding: 12px 16px; text-transform: none; letter-spacing: 0; font-family: var(--serif); font-size: 1rem; color: var(--text); display: flex; gap: 12px; align-items: center; }
-  .ooT button.active { border-color: var(--gold-light); box-shadow: 0 0 0 1px var(--gold-light); }
-  .ooT .o-title { font-family: var(--caps); font-size: 0.8rem; letter-spacing: 0.14em; color: var(--gold-light); text-transform: uppercase; }
-  .ooT .o-date { color: var(--muted); }
 
   footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: 0.98rem; }
   footer p { max-width: 720px; margin: 8px auto; }
@@ -283,20 +267,64 @@
     </form>
   </section>
 
-  <section class="panel result" id="result" aria-live="polite"></section>
-
-  <section class="panel cycles" id="cycles">
-    <div class="cycles-head">
-      <h2>The Yearly Cycles</h2>
-      <div class="yr-label" id="cyclesYear"></div>
+  <section class="panel result" id="result">
+    <div class="nav-row">
+      <div class="res-label">Calendar of the Unconquered Sun</div>
+      <div class="group">
+        <button type="button" data-step="-1" aria-label="Previous day">◂ Prev day</button>
+        <button type="button" data-step="1" aria-label="Next day">Next day ▸</button>
+      </div>
     </div>
-    <p class="hint" style="margin:4px 0 0">Scroll through each cycle to see where it begins and ends. Click a card to go to its first day.</p>
 
-    <div class="scroller" id="sc-season"></div>
-    <div class="scroller" id="sc-period"></div>
-    <div class="scroller" id="sc-month"></div>
+    <div id="vNormal">
+      <div class="res-date" id="rDate"></div>
+      <div class="res-sub" id="rSub"></div>
+      <div class="res-greg">Gregorian: <strong id="rGreg"></strong></div>
+      <div class="res-grid">
+        <div class="tile">
+          <div class="t-head"><span id="tSeasonG"></span><div><div class="t-kind">Season</div><div class="t-name" id="tSeasonN"></div></div></div>
+          <div class="t-day">Day <b id="tSeasonD"></b> of 91</div>
+          <input type="range" class="cyc" id="slSeason" min="1" max="91" aria-label="Day of the Season">
+          <div class="t-range"><span id="tSeasonA"></span><span id="tSeasonB"></span></div>
+        </div>
+        <div class="tile">
+          <div class="t-head"><span id="tPeriodG"></span><div><div class="t-kind">Period</div><div class="t-name" id="tPeriodN"></div></div></div>
+          <div class="t-day">Day <b id="tPeriodD"></b> of 52</div>
+          <input type="range" class="cyc" id="slPeriod" min="1" max="52" aria-label="Day of the Period">
+          <div class="t-range"><span id="tPeriodA"></span><span id="tPeriodB"></span></div>
+        </div>
+        <div class="tile">
+          <div class="t-head"><span id="tMonthG"></span><div><div class="t-kind" id="tMonthK">Month</div><div class="t-name" id="tMonthN"></div></div></div>
+          <div class="t-day">Day <b id="tMonthD"></b> of 28</div>
+          <input type="range" class="cyc" id="slMonth" min="1" max="28" aria-label="Day of the Month">
+          <div class="t-range"><span id="tMonthA"></span><span id="tMonthB"></span></div>
+        </div>
+        <div class="tile daily">
+          <div class="t-kind">Daily cycle</div>
+          <div class="daily-glyphs" id="dG"></div>
+          <div class="daily-name" id="dN"></div>
+        </div>
+      </div>
+    </div>
 
-    <div class="ooT" id="ooT"></div>
+    <div id="vSpecial" class="special-card" hidden>
+      <div class="orb" id="spOrb"></div>
+      <div>
+        <div class="res-date" id="spTitle"></div>
+        <div class="res-sub">A Day out of Time</div>
+        <p id="spText"></p>
+        <div class="res-greg">Gregorian: <strong id="spGreg"></strong></div>
+      </div>
+    </div>
+
+    <div class="yearbar">
+      <div class="yb-head"><span id="ybYear"></span><span id="ybDay"></span></div>
+      <div class="yb-wrap">
+        <input type="range" id="slYear" min="1" max="364" aria-label="Day of the Solar year">
+        <span class="hermes" id="ybHermes" title="Day of Hermes"></span>
+      </div>
+      <div class="yb-labels"><span>Water</span><span>Air</span><span>Fire</span><span>Earth</span></div>
+    </div>
   </section>
 
   <footer>
@@ -476,141 +504,76 @@ function setDate(z, opts = {}) {
   $("gErr").textContent = ""; $("sErr").textContent = "";
 
   renderResult(z, s);
-  renderCycles(s, opts.smooth !== false);
+}
+
+let state = null; // last toSolar() result
+
+function cycleRange(N, i, len) {
+  return [fmtGShort(fromSolar(N, i * len + 1)), fmtGShort(fromSolar(N, (i + 1) * len))];
+}
+function setCyc(key, glyph, name, day, len, idx, N) {
+  $("t" + key + "G").innerHTML = glyph;
+  $("t" + key + "N").textContent = name;
+  $("t" + key + "D").textContent = day;
+  const sl = $("sl" + key);
+  sl.value = day;
+  sl.style.setProperty("--p", ((day - 1) / (len - 1) * 100).toFixed(2) + "%");
+  const [a, b] = cycleRange(N, idx, len);
+  $("t" + key + "A").textContent = a;
+  $("t" + key + "B").textContent = "→ " + b;
 }
 
 function renderResult(z, s) {
-  const nav = `<div class="nav-row">
-      <div class="res-label">Calendar of the Unconquered Sun</div>
-      <div class="group">
-        <button type="button" data-step="-1" aria-label="Previous day">◂ Prev day</button>
-        <button type="button" data-step="1" aria-label="Next day">Next day ▸</button>
-      </div>
-    </div>`;
-  const greg = `<div class="res-greg">Gregorian: <strong>${fmtGLong(z)}</strong></div>`;
+  state = s;
+  const normal = !s.special;
+  $("vNormal").hidden = !normal;
+  $("vSpecial").hidden = normal;
 
-  if (s.special) {
-    const isA = s.special === "abraxas";
-    const html = `${nav}
-      <div class="special-card">
-        <div class="orb ${isA ? "" : "hermes"}">${isA ? "Α" : "☿&#xFE0E;"}</div>
-        <div>
-          <div class="res-date">${isA ? "Day of Abraxas" : "Day of Hermes"} <span class="yr">· ${fmtSYear(s.N)} SE</span></div>
-          <div class="res-sub">A Day out of Time</div>
-          <p>${isA
-            ? `The last day of Year ${fmtSYear(s.N)}, after the 28th of Death. It belongs to no Season, Period, Month or daily cycle. Year ${fmtSYear(s.N + 1)} begins tomorrow.`
-            : `The leap day of Year ${fmtSYear(s.N)}, at the exact middle of the year: between the 14th and 15th of the Chariot, the 26th and 27th day of the Period of Mercury, and the end of Air and the beginning of Fire. It belongs to no cycle.`}</p>
-          ${greg}
-        </div>
-      </div>
-      ${yearBar(s)}`;
-    $("result").innerHTML = html;
+  if (normal) {
+    const el = ELEMENTS[s.season], pl = PLANETS[s.period], ar = ARCANA[s.month], d = s.daily;
+    $("rDate").innerHTML = `${s.dayOfMonth} ${ar.name} <span class="yr">${fmtSYear(s.N)} SE</span>`;
+    $("rSub").textContent = `Day ${s.dayOfMonth} of the Month of ${ar.article}, Year ${fmtSYear(s.N)} of the Solar Era`;
+    $("rGreg").textContent = fmtGLong(z);
+    setCyc("Season", gEl(s.season), `Season of ${el.name}`, s.dayOfSeason, SEASON_LEN, s.season, s.N);
+    setCyc("Period", gPl(s.period), `Period of ${pl.article}`, s.dayOfPeriod, PERIOD_LEN, s.period, s.N);
+    setCyc("Month",  gAr(s.month),  `Month of ${ar.article}`,  s.dayOfMonth,  MONTH_LEN,  s.month,  s.N);
+    $("tMonthK").textContent = `Month ${ar.num}`;
+    $("dG").innerHTML = gEl(d.element) + gPl(d.planet) + gAr(d.arcana);
+    $("dN").textContent = `${ELEMENTS[d.element].name} · ${PLANETS[d.planet].name} · ${ARCANA[d.arcana].name}`;
   } else {
-    const el = ELEMENTS[s.season], pl = PLANETS[s.period], ar = ARCANA[s.month];
-    const d = s.daily;
-    const tile = (kind, glyph, name, day, len) => `
-      <div class="tile">
-        <div class="t-head">${glyph}<div><div class="t-kind">${kind}</div><div class="t-name">${name}</div></div></div>
-        <div class="t-day">Day <b>${day}</b> of ${len}</div>
-        <div class="bar"><i style="width:${(day / len * 100).toFixed(2)}%"></i></div>
-      </div>`;
-    $("result").innerHTML = `${nav}
-      <div class="res-date">${s.dayOfMonth} ${ar.name} <span class="yr">${fmtSYear(s.N)} SE</span></div>
-      <div class="res-sub">Day ${s.dayOfMonth} of the Month of ${ar.article}, Year ${fmtSYear(s.N)} of the Solar Era</div>
-      ${greg}
-      <div class="res-grid">
-        ${tile("Season", gEl(s.season), `Season of ${el.name}`, s.dayOfSeason, SEASON_LEN)}
-        ${tile("Period", gPl(s.period), `Period of ${pl.article}`, s.dayOfPeriod, PERIOD_LEN)}
-        ${tile(`Month ${ar.num}`, gAr(s.month), `Month of ${ar.article}`, s.dayOfMonth, MONTH_LEN)}
-        <div class="tile daily">
-          <div class="t-kind">Daily cycle</div>
-          <div class="daily-glyphs">${gEl(d.element)}${gPl(d.planet)}${gAr(d.arcana)}</div>
-          <div class="daily-name">${ELEMENTS[d.element].name} · ${PLANETS[d.planet].name} · ${ARCANA[d.arcana].name}</div>
-        </div>
-      </div>
-      ${yearBar(s)}`;
+    const isA = s.special === "abraxas";
+    const orb = $("spOrb");
+    orb.className = "orb" + (isA ? "" : " hermes");
+    orb.innerHTML = isA ? "Α" : "☿&#xFE0E;";
+    $("spTitle").innerHTML = `${isA ? "Day of Abraxas" : "Day of Hermes"} <span class="yr">· ${fmtSYear(s.N)} SE</span>`;
+    $("spText").textContent = isA
+      ? `The last day of Year ${fmtSYear(s.N)}, after the 28th of Death. It belongs to no Season, Period, Month or daily cycle. Year ${fmtSYear(s.N + 1)} begins tomorrow.`
+      : `The leap day of Year ${fmtSYear(s.N)}, at the exact middle of the year: between the 14th and 15th of the Chariot, the 26th and 27th day of the Period of Mercury, and the end of Air and the beginning of Fire. It belongs to no cycle.`;
+    $("spGreg").textContent = fmtGLong(z);
   }
-  $("result").querySelectorAll("[data-step]").forEach(b =>
-    b.addEventListener("click", () => setDate(current + Number(b.dataset.step))));
+
+  // Year bar
+  const Y = s.Y;
+  $("ybYear").innerHTML = `Year <b>${fmtSYear(s.N)} SE</b> · ${fmtGShort(Y.start)} – ${fmtGShort(Y.abraxas)} · ${Y.leap ? "Leap year (Day of Hermes: " + fmtGShort(Y.hermes) + ")" : "Common year"}`;
+  $("ybDay").innerHTML = s.special === "abraxas" ? "<b>Day of Abraxas</b> · after day 364"
+    : s.special === "hermes" ? "<b>Day of Hermes</b> · between days 182 and 183"
+    : `Day <b>${s.k}</b> of ${YEAR_LEN}`;
+  $("slYear").value = s.special === "abraxas" ? YEAR_LEN : s.special === "hermes" ? HERMES_AFTER : s.k;
+  $("ybHermes").hidden = !Y.leap;
 }
 
-function yearBar(s) {
-  let pos, label;
-  if (s.special === "abraxas") { pos = 100; label = "Day of Abraxas · after day 364"; }
-  else if (s.special === "hermes") { pos = 50; label = "Day of Hermes · between days 182 and 183"; }
-  else { pos = (s.k - 0.5) / YEAR_LEN * 100; label = `Day ${s.k} of ${YEAR_LEN}`; }
-  return `<div class="yearbar">
-    <div class="yb-head"><span>Year ${fmtSYear(s.N)} SE · ${s.Y.leap ? "Leap year (with Day of Hermes)" : "Common year"}</span><span>${label}</span></div>
-    <div class="yb-track">${s.Y.leap ? `<span class="hermes" title="Day of Hermes"></span>` : ""}<span class="marker" style="left:${pos}%"></span></div>
-  </div>`;
-}
-
-const CYCLES = [
-  { id: "sc-season", title: "Seasons", sub: "4 × 91 days · the Elements", len: SEASON_LEN, count: 4,
-    name: i => `Season of ${ELEMENTS[i].name}`, glyph: gEl, color: i => ELEMENTS[i].color, key: "season" },
-  { id: "sc-period", title: "Periods", sub: "7 × 52 days · the Planets", len: PERIOD_LEN, count: 7,
-    name: i => `Period of ${PLANETS[i].article}`, glyph: gPl, color: () => "var(--gold)", key: "period" },
-  { id: "sc-month",  title: "Months",  sub: "13 × 28 days · the Major Arcana", len: MONTH_LEN, count: 13,
-    name: i => `Month of ${ARCANA[i].article}`, glyph: gAr, color: i => `hsl(${42 - i * 1.5}, ${60 + i * 2}%, ${62 - i * 2}%)`, key: "month" }
-];
-
-function renderCycles(s, smooth) {
-  const N = s.N, Y = s.Y;
-  $("cyclesYear").textContent = `Year ${fmtSYear(N)} SE · ${fmtGShort(Y.start)} – ${fmtGShort(Y.abraxas)}`;
-
-  CYCLES.forEach(cy => {
-    const box = $(cy.id);
-    const active = s.special ? -1 : s[cy.key];
-    let cards = "";
-    for (let i = 0; i < cy.count; i++) {
-      const k0 = i * cy.len + 1, k1 = (i + 1) * cy.len;
-      let note = "";
-      if (Y.leap && k0 <= HERMES_AFTER && k1 > HERMES_AFTER)
-        note = `Day of Hermes falls between day ${HERMES_AFTER - k0 + 1} and ${HERMES_AFTER - k0 + 2}`;
-      else if (Y.leap && k1 === HERMES_AFTER) note = "Followed by the Day of Hermes";
-      if (k1 === YEAR_LEN) note = "Followed by the Day of Abraxas";
-      cards += `<button type="button" class="card${i === active ? " active" : ""}" data-k="${k0}">
-        <div class="stripe" style="background:${cy.color(i)}"></div>
-        <div class="c-body">
-          <div class="c-top">${cy.glyph(i)}<div><div class="c-idx">${cy.title.slice(0, -1)} ${i + 1}</div><div class="c-name">${cy.name(i)}</div></div></div>
-          <div class="c-days">Days ${k0}–${k1}</div>
-          <div class="c-range">${fmtGShort(fromSolar(N, k0))}<span class="arrow">→</span>${fmtGShort(fromSolar(N, k1))}</div>
-          ${note ? `<div class="c-note">${note}</div>` : ""}
-          ${i === active ? `<span class="now">Day ${s["dayOf" + cy.key[0].toUpperCase() + cy.key.slice(1)]} of ${cy.len}</span>` : ""}
-        </div>
-      </button>`;
-    }
-    box.innerHTML = `
-      <div class="scroller-head">
-        <h3>${cy.title}<span>${cy.sub}</span></h3>
-        <div class="arrows"><button type="button" data-dir="-1" aria-label="Scroll ${cy.title} left">‹</button><button type="button" data-dir="1" aria-label="Scroll ${cy.title} right">›</button></div>
-      </div>
-      <div class="track" tabindex="0" aria-label="${cy.title} of Year ${fmtSYear(N)}">${cards}</div>`;
-    const track = box.querySelector(".track");
-    track.querySelectorAll(".card").forEach(c =>
-      c.addEventListener("click", () => setDate(fromSolar(N, Number(c.dataset.k)), { smooth: true })));
-    box.querySelectorAll("[data-dir]").forEach(b =>
-      b.addEventListener("click", () => track.scrollBy({ left: Number(b.dataset.dir) * (track.clientWidth * 0.8), behavior: "smooth" })));
-    const target = track.querySelector(".card.active") || (s.special === "abraxas" ? track.lastElementChild : (s.special === "hermes" ? track.children[Math.floor(HERMES_AFTER / cy.len)] : null));
-    if (target) {
-      const left = target.offsetLeft - (track.clientWidth - target.clientWidth) / 2;
-      track.scrollTo({ left: Math.max(0, left), behavior: smooth ? "smooth" : "auto" });
-    }
-  });
-
-  const ooT = $("ooT");
-  ooT.innerHTML = `
-    <button type="button" id="ooHermes" class="${s.special === "hermes" ? "active" : ""}" ${Y.leap ? "" : "disabled"}>
-      <span class="glyph planet">☿&#xFE0E;</span>
-      <span><span class="o-title">Day of Hermes</span><br><span class="o-date">${Y.leap ? fmtGLong(Y.hermes) : "Not in this year (common year)"}</span></span>
-    </button>
-    <button type="button" id="ooAbraxas" class="${s.special === "abraxas" ? "active" : ""}">
-      <span class="glyph" style="font-family:var(--caps);color:var(--gold-light)">Α</span>
-      <span><span class="o-title">Day of Abraxas</span><br><span class="o-date">${fmtGLong(Y.abraxas)}</span></span>
-    </button>`;
-  if (Y.leap) $("ooHermes").addEventListener("click", () => setDate(Y.hermes));
-  $("ooAbraxas").addEventListener("click", () => setDate(Y.abraxas));
-}
+// Sliders: move within the current cycle / year
+[["slSeason", "season", SEASON_LEN], ["slPeriod", "period", PERIOD_LEN], ["slMonth", "month", MONTH_LEN]].forEach(([id, key, len]) =>
+  $(id).addEventListener("input", e => {
+    if (!state || state.special) return;
+    setDate(fromSolar(state.N, state[key] * len + Number(e.target.value)));
+  }));
+$("slYear").addEventListener("input", e => {
+  if (!state) return;
+  setDate(fromSolar(state.N, Number(e.target.value)));
+});
+document.querySelectorAll("#result [data-step]").forEach(b =>
+  b.addEventListener("click", () => setDate(current + Number(b.dataset.step))));
 
 // ---------- form handlers ----------
 function readInt(el) { const v = el.value.trim(); return /^-?\d+$/.test(v) ? parseInt(v, 10) : NaN; }
